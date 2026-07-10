@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRON FORGE — Elite Performance Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --black: #080808;
+      --deep: #0d0d0d;
+      --surface: #141414;
+      --surface2: #1c1c1c;
+      --border: rgba(255, 255, 255, 0.07);
+      --gold: #C9A84C;
+      --gold-light: #E8C96B;
+      --gold-dim: rgba(201, 168, 76, 0.15);
+      --white: #F5F5F0;
+      --muted: rgba(245, 245, 240, 0.45);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-accent: 'Space Grotesk', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+
+    .cursor-follower {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.18s ease;
+      opacity: 0.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+      background: rgba(8, 8, 8, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav.scrolled {
+      background: rgba(8, 8, 8, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 14px 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      font-family: var(--font-accent);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--black) !important;
+      padding: 10px 24px;
+      border-radius: 2px;
+      font-weight: 700 !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-light) !important;
+      color: var(--black) !important;
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+      padding: 0 60px 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(8, 8, 8, 0.3) 0%, rgba(8, 8, 8, 0.1) 40%, rgba(8, 8, 8, 0.85) 100%);
+      z-index: 1;
+    }
+
+    .hero-bg-inner {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80') center/cover no-repeat;
+      z-index: 0;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-out forwards;
+      will-change: transform;
+    }
+
+    @keyframes heroZoom {
+      from {
+        transform: scale(1.08);
+      }
+
+      to {
+        transform: scale(1.0);
+      }
+    }
+
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-accent);
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 0.3s forwards;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(80px, 12vw, 160px);
+      line-height: 0.92;
+      color: var(--white);
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+
+    .hero-title .gold {
+      color: var(--gold);
+    }
+
+    .hero-title .stroke {
+      -webkit-text-stroke: 1.5px var(--white);
+      color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.7;
+      font-weight: 300;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s 0.7s forwards;
+    }
+
+    .hero-actions {
+      margin-top: 44px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s 0.9s forwards;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      padding: 16px 36px;
+      font-family: var(--font-accent);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: none;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+
+    .btn-primary:hover::after {
+      transform: translateX(0);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201, 168, 76, 0.3);
+    }
+
+    .btn-ghost {
+      color: var(--white);
+      font-family: var(--font-accent);
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.3s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--gold);
+    }
+
+    .btn-ghost svg {
+      transition: transform 0.3s;
+    }
+
+    .btn-ghost:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* HERO STATS */
+    .hero-stats {
+      position: absolute;
+      right: 60px;
+      bottom: 80px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      opacity: 0;
+      animation: fadeIn 1s 1.2s forwards;
+    }
+
+    .stat {
+      text-align: right;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 48px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: var(--font-accent);
+      margin-top: 4px;
+    }
+
+    /* SCROLL INDICATOR */
+    .scroll-hint {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+    }
+
+    .scroll-hint span {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-family: var(--font-accent);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 0.4;
+        transform: scaleY(0.7);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      background: var(--gold);
+      overflow: hidden;
+      padding: 14px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 15px;
+      letter-spacing: 3px;
+      color: var(--black);
+      padding: 0 40px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .marquee-item::after {
+      content: '✦';
+      font-size: 10px;
+      opacity: 0.5;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 120px 60px;
+    }
+
+    .section-label {
+      font-family: var(--font-accent);
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--deep);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 560px;
+    }
+
+    .about-img-main {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80') center/cover;
+      border-radius: 2px;
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      width: 220px;
+      height: 280px;
+      background: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80') center/cover;
+      border: 6px solid var(--black);
+      border-radius: 2px;
+    }
+
+    .about-gold-line {
+      position: absolute;
+      top: 40px;
+      left: -20px;
+      width: 4px;
+      height: 120px;
+      background: var(--gold);
+    }
+
+    .about-text .section-title {
+      margin-bottom: 28px;
+    }
+
+    .about-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 40px;
+    }
+
+    .about-feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .about-feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--white);
+      font-family: var(--font-accent);
+      font-weight: 500;
+    }
+
+    .about-feature-list li::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* PROGRAMS */
+    .programs {
+      background: var(--black);
+    }
+
+    .programs-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 64px;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .program-card {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .program-card:first-child {
+      grid-row: span 2;
+      height: 100%;
+    }
+
+    .program-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.7s ease;
+      filter: brightness(0.55);
+    }
+
+    .program-card:hover .program-img {
+      transform: scale(1.06);
+      filter: brightness(0.4);
+    }
+
+    .program-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 8, 8, 0.9) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    .program-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 36px;
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 0.4s ease;
+    }
+
+    .program-card:hover .program-content {
+      transform: translateY(-12px);
+    }
+
+    .program-tag {
+      font-family: var(--font-accent);
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .program-name {
+      font-family: var(--font-display);
+      font-size: 32px;
+      letter-spacing: 1px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .program-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    .program-card:hover .program-desc {
+      max-height: 80px;
+      opacity: 1;
+    }
+
+    .program-arrow {
+      position: absolute;
+      top: 36px;
+      right: 36px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: all 0.3s;
+      opacity: 0;
+    }
+
+    .program-card:hover .program-arrow {
+      opacity: 1;
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+
+    .program-arrow svg {
+      color: var(--black);
+    }
+
+    /* TRAINERS */
+    .trainers {
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trainers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    .trainer-card {
+      position: relative;
+      cursor: none;
+    }
+
+    .trainer-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      background-size: cover;
+      background-position: center top;
+      filter: grayscale(30%);
+      transition: filter 0.4s;
+      border-radius: 2px;
+    }
+
+    .trainer-card:hover .trainer-img {
+      filter: grayscale(0%);
+    }
+
+    .trainer-gold-bar {
+      position: absolute;
+      bottom: 72px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.4s ease;
+    }
+
+    .trainer-card:hover .trainer-gold-bar {
+      width: 100%;
+    }
+
+    .trainer-info {
+      padding: 16px 0 0;
+    }
+
+    .trainer-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    .trainer-role {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: var(--font-accent);
+      margin-top: 4px;
+    }
+
+    /* PRICING */
+    .pricing {
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 64px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      padding: 52px 44px;
+      position: relative;
+      transition: transform 0.3s, background 0.3s;
+      cursor: none;
+      border: 1px solid transparent;
+    }
+
+    .price-card:hover {
+      background: var(--surface2);
+      border-color: var(--border);
+      transform: translateY(-6px);
+    }
+
+    .price-card.featured {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    .price-card.featured:hover {
+      background: var(--gold-light);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: var(--black);
+      color: var(--gold);
+      font-family: var(--font-accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 6px 14px;
+      text-transform: uppercase;
+    }
+
+    .price-tier {
+      font-family: var(--font-accent);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: inherit;
+      opacity: 0.6;
+      margin-bottom: 24px;
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 72px;
+      line-height: 1;
+      letter-spacing: -1px;
+      margin-bottom: 6px;
+    }
+
+    .price-period {
+      font-size: 13px;
+      opacity: 0.5;
+      font-family: var(--font-accent);
+      margin-bottom: 40px;
+    }
+
+    .price-divider {
+      height: 1px;
+      background: currentColor;
+      opacity: 0.12;
+      margin-bottom: 32px;
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-family: var(--font-accent);
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .price-features li .check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 9px;
+    }
+
+    .price-card:not(.featured) .check {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .btn-price {
+      display: block;
+      text-align: center;
+      padding: 16px;
+      font-family: var(--font-accent);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      border-radius: 2px;
+      cursor: none;
+    }
+
+    .price-card:not(.featured) .btn-price {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .price-card:not(.featured) .btn-price:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .price-card.featured .btn-price {
+      background: var(--black);
+      color: var(--gold);
+      border: 1.5px solid var(--black);
+    }
+
+    .price-card.featured .btn-price:hover {
+      background: #111;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      background: var(--deep);
+      overflow: hidden;
+    }
+
+    .testimonials-inner {
+      position: relative;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    .testimonial-card {
+      background: var(--surface);
+      padding: 40px 36px;
+      border-left: 3px solid transparent;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: none;
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .star {
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-family: var(--font-accent);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--white);
+    }
+
+    .author-title {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: var(--font-accent);
+      margin-top: 2px;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--black);
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(60px, 7vw, 100px);
+      line-height: 0.95;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    .cta-title .gold {
+      color: var(--gold);
+    }
+
+    .cta-form {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-form-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 16px 20px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold);
+    }
+
+    .form-input::placeholder {
+      color: rgba(245, 245, 240, 0.3);
+    }
+
+    .form-select {
+      width: 100%;
+      appearance: none;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") right 20px center no-repeat;
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 16px 20px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      border-radius: 2px;
+      outline: none;
+      cursor: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-select option {
+      background: var(--surface);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--deep);
+      padding: 80px 60px 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand .logo {
+      font-size: 32px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 280px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-accent);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 32px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(245, 245, 240, 0.25);
+      font-family: var(--font-accent);
+      letter-spacing: 1px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.3s;
+      font-size: 14px;
+      cursor: none;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* PARALLAX SYSTEM */
+    .parallax {
+      will-change: transform;
+    }
+
+    .trainers-bg-text,
+    .pricing-bg-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(180px, 25vw, 320px);
+      color: rgba(255, 255, 255, 0.02);
+      pointer-events: none;
+      z-index: 0;
+      line-height: 1;
+      letter-spacing: 8px;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .cta-bg-text {
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: 300px;
+      color: rgba(255, 255, 255, 0.02);
+      pointer-events: none;
+      letter-spacing: -10px;
+      line-height: 1;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav {
+        padding: 20px 24px;
+      }
+
+      nav.scrolled {
+        padding: 14px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      section {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .hero-stats {
+        display: none;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        padding: 80px 24px;
+      }
+
+      .about-visual {
+        height: 320px;
+        margin-bottom: 40px;
+      }
+
+      .about-img-accent {
+        display: none;
+      }
+
+      .programs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .program-card:first-child {
+        grid-row: auto;
+        height: 480px;
+      }
+
+      .trainers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-section {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .footer-brand {
+        grid-column: span 2;
+      }
+    }
+
+    /* DATABASE SETTINGS & TOASTS */
+    .toast-container {
+      position: fixed;
+      top: 32px;
+      right: 32px;
+      z-index: 11000;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 380px;
+      width: calc(100% - 64px);
+    }
+
+    .toast {
+      background: var(--surface2);
+      border-left: 4px solid var(--gold);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 2px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+      opacity: 0;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .toast-success {
+      border-left-color: #4ade80;
+    }
+
+    .toast-error {
+      border-left-color: #f87171;
+    }
+
+    .toast-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toast-title {
+      font-family: var(--font-accent);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .toast-message {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.4;
+    }
+
+    .toast-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: none;
+      line-height: 1;
+    }
+
+    .toast-close:hover {
+      color: var(--white);
+    }
+
+    /* THANK YOU CARD */
+    .thankyou-card {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 52px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .thankyou-card.active {
+      display: flex;
+    }
+
+    .thankyou-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      background-size: 200% 100%;
+      animation: shimmer 2s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    .thankyou-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      animation: popIn 0.5s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .thankyou-icon svg {
+      color: var(--gold);
+    }
+
+    .thankyou-title {
+      font-family: var(--font-display);
+      font-size: 42px;
+      letter-spacing: 2px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .thankyou-title span {
+      color: var(--gold);
+    }
+
+    .thankyou-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+      max-width: 320px;
+      margin-bottom: 32px;
+    }
+
+    .thankyou-name {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .thankyou-details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+
+    .thankyou-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .thankyou-detail-label {
+      font-family: var(--font-accent);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .thankyou-detail-value {
+      color: var(--white);
+      font-family: var(--font-accent);
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .thankyou-email-note {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .thankyou-email-note svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── FLOATING WHATSAPP BUTTON ── */
+    .wa-fab {
+      position: fixed;
+      bottom: 36px;
+      right: 36px;
+      z-index: 9990;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: none;
+    }
+
+    .wa-tooltip {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: var(--font-accent);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 2px;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateX(12px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .wa-tooltip strong {
+      color: var(--gold);
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .wa-fab:hover .wa-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .wa-btn {
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .wa-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 40px rgba(37, 211, 102, 0.6);
+    }
+
+    /* Pulsing ring */
+    .wa-btn::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(37, 211, 102, 0.5);
+      animation: waPulse 2s ease-out infinite;
+    }
+
+    .wa-btn::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 2px solid rgba(37, 211, 102, 0.2);
+      animation: waPulse 2s ease-out 0.5s infinite;
+    }
+
+    @keyframes waPulse {
+      0%   { opacity: 1;   transform: scale(1); }
+      70%  { opacity: 0;   transform: scale(1.5); }
+      100% { opacity: 0;   transform: scale(1.5); }
+    }
+
+    /* Entrance animation */
+    .wa-fab {
+      animation: waSlideIn 0.6s 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes waSlideIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.8); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="logo">IRON<span>FORGE</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#join" class="nav-cta">Start Today</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-bg-inner parallax" data-parallax-speed="0.4"></div>
+    </div>
+    <div class="hero-noise"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Mumbai's Premier Fitness Destination</p>
+      <h1 class="hero-title">
+        FORGE<br>
+        <span class="stroke">YOUR</span><br>
+        <span class="gold">LIMIT</span>
+      </h1>
+      <p class="hero-sub">Where elite athletes and beginners alike discover what their bodies are truly capable of. No
+        shortcuts. Pure results.</p>
+      <div class="hero-actions">
+        <a href="#join" class="btn-primary">Start Free Trial</a>
+        <a href="#programs" class="btn-ghost">
+          Explore Programs
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3K+</div>
+        <div class="stat-label">Members Strong</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Success Rate</div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Strength Training</span>
+      <span class="marquee-item">Elite Coaching</span>
+      <span class="marquee-item">HIIT Classes</span>
+      <span class="marquee-item">Nutrition Plans</span>
+      <span class="marquee-item">Body Transformation</span>
+      <span class="marquee-item">Yoga & Flexibility</span>
+      <span class="marquee-item">MMA Training</span>
+      <span class="marquee-item">Cardio Zone</span>
+      <span class="marquee-item">Strength Training</span>
+      <span class="marquee-item">Elite Coaching</span>
+      <span class="marquee-item">HIIT Classes</span>
+      <span class="marquee-item">Nutrition Plans</span>
+      <span class="marquee-item">Body Transformation</span>
+      <span class="marquee-item">Yoga & Flexibility</span>
+      <span class="marquee-item">MMA Training</span>
+      <span class="marquee-item">Cardio Zone</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-visual reveal">
+      <div class="about-img-main parallax" data-parallax-speed="0.3"></div>
+      <div class="about-img-accent parallax" data-parallax-speed="0.3"></div>
+      <div class="about-gold-line"></div>
+    </div>
+    <div class="about-text">
+      <p class="section-label reveal">Our Philosophy</p>
+      <h2 class="section-title reveal">Built for<br>Champions</h2>
+      <p class="about-body reveal reveal-delay-1">
+        Iron Forge was built on a single belief — that greatness is not reserved for the few. Our 20,000 sq ft facility
+        houses state-of-the-art equipment, world-class trainers, and an energy that pushes you past every limit you
+        thought you had.
+      </p>
+      <ul class="about-feature-list reveal reveal-delay-2">
+        <li>20,000 Sq Ft Premium Training Floor</li>
+        <li>Olympic-Grade Free Weights & Machines</li>
+        <li>Recovery Lounge & Ice Bath Therapy</li>
+        <li>Nutrition Bar & Supplement Station</li>
+        <li>Private Locker Rooms & Steam Room</li>
+      </ul>
+      <a href="#join" class="btn-primary reveal reveal-delay-3">Begin Your Journey</a>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs" id="programs">
+    <div class="programs-header reveal">
+      <div>
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">Training<br>Programs</h2>
+      </div>
+      <a href="#join" class="btn-ghost">
+        View All
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card reveal">
+        <div class="program-img parallax"
+          style="background-image: url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=80')"
+          data-parallax-speed="0.2">
+        </div>
+        <div class="program-overlay"></div>
+        <div class="program-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </div>
+        <div class="program-content">
+          <span class="program-tag">Signature Program</span>
+          <h3 class="program-name">STRENGTH & POWER</h3>
+          <p class="program-desc">Progressive overload training designed to maximize muscle hypertrophy and raw power
+            output. Coached by certified specialists.</p>
+        </div>
+      </div>
+      <div class="program-card reveal reveal-delay-1">
+        <div class="program-img parallax"
+          style="background-image: url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80')"
+          data-parallax-speed="0.2">
+        </div>
+        <div class="program-overlay"></div>
+        <div class="program-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </div>
+        <div class="program-content">
+          <span class="program-tag">High Intensity</span>
+          <h3 class="program-name">HIIT FORGE</h3>
+          <p class="program-desc">45-minute sessions that maximize calorie burn and cardiovascular endurance.</p>
+        </div>
+      </div>
+      <div class="program-card reveal reveal-delay-2">
+        <div class="program-img parallax"
+          style="background-image: url('https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=800&q=80')"
+          data-parallax-speed="0.2">
+        </div>
+        <div class="program-overlay"></div>
+        <div class="program-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </div>
+        <div class="program-content">
+          <span class="program-tag">Combat Sports</span>
+          <h3 class="program-name">MMA & BOXING</h3>
+          <p class="program-desc">Train like a fighter. Build discipline, reflexes, and total-body conditioning.</p>
+        </div>
+      </div>
+      <div class="program-card reveal reveal-delay-3">
+        <div class="program-img parallax"
+          style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80')"
+          data-parallax-speed="0.2"></div>
+        <div class="program-overlay"></div>
+        <div class="program-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </div>
+        <div class="program-content">
+          <span class="program-tag">Mind & Body</span>
+          <h3 class="program-name">YOGA ELITE</h3>
+          <p class="program-desc">Mobility, breath control, and mindfulness for peak performance recovery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINERS -->
+  <section class="trainers" id="trainers">
+    <p class="section-label reveal">The Team</p>
+    <h2 class="section-title reveal">Meet Your<br>Coaches</h2>
+    <div class="trainers-bg-text parallax" data-parallax-speed="0.15">TRAIN</div>
+    <div class="trainers-grid">
+      <div class="trainer-card reveal">
+        <div class="trainer-img"
+          style="background: url('https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400&q=80') center top/cover; height: 340px; border-radius: 2px;">
+        </div>
+        <div class="trainer-gold-bar"></div>
+        <div class="trainer-info">
+          <div class="trainer-name">ARJUN MEHTA</div>
+          <div class="trainer-role">Head Strength Coach</div>
+        </div>
+      </div>
+      <div class="trainer-card reveal reveal-delay-1">
+        <div class="trainer-img"
+          style="background: url('https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&q=80') center top/cover; height: 340px; border-radius: 2px;">
+        </div>
+        <div class="trainer-gold-bar"></div>
+        <div class="trainer-info">
+          <div class="trainer-name">PRIYA SHARMA</div>
+          <div class="trainer-role">Yoga & Recovery</div>
+        </div>
+      </div>
+      <div class="trainer-card reveal reveal-delay-2">
+        <div class="trainer-img"
+          style="background: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80') center top/cover; height: 340px; border-radius: 2px;">
+        </div>
+        <div class="trainer-gold-bar"></div>
+        <div class="trainer-info">
+          <div class="trainer-name">ROHAN KAPOOR</div>
+          <div class="trainer-role">MMA & Combat</div>
+        </div>
+      </div>
+      <div class="trainer-card reveal reveal-delay-3">
+        <div class="trainer-img"
+          style="background: url('https://images.unsplash.com/photo-1549476464-37392f717541?w=400&q=80') center top/cover; height: 340px; border-radius: 2px;">
+        </div>
+        <div class="trainer-gold-bar"></div>
+        <div class="trainer-info">
+          <div class="trainer-name">NEHA JOSHI</div>
+          <div class="trainer-role">HIIT Specialist</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <p class="section-label reveal">Membership</p>
+    <h2 class="section-title reveal">Choose Your<br>Plan</h2>
+    <div class="pricing-bg-text parallax" data-parallax-speed="0.15">POWER</div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-tier">Basic</div>
+        <div class="price-amount">₹1,499</div>
+        <div class="price-period">per month</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Full Gym Access</li>
+          <li><span class="check">✓</span> Locker Room Access</li>
+          <li><span class="check">✓</span> 2 Group Classes/Month</li>
+          <li><span class="check">✓</span> Fitness Assessment</li>
+        </ul>
+        <a href="#join" class="btn-price">Get Started</a>
+      </div>
+      <div class="price-card featured reveal reveal-delay-1">
+        <div class="price-badge">Most Popular</div>
+        <div class="price-tier">Elite</div>
+        <div class="price-amount">₹2,999</div>
+        <div class="price-period">per month</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Everything in Basic</li>
+          <li><span class="check">✓</span> Unlimited Group Classes</li>
+          <li><span class="check">✓</span> 4 PT Sessions/Month</li>
+          <li><span class="check">✓</span> Nutrition Consultation</li>
+          <li><span class="check">✓</span> Recovery Lounge Access</li>
+        </ul>
+        <a href="#join" class="btn-price">Get Started</a>
+      </div>
+      <div class="price-card reveal reveal-delay-2">
+        <div class="price-tier">Champion</div>
+        <div class="price-amount">₹5,999</div>
+        <div class="price-period">per month</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Everything in Elite</li>
+          <li><span class="check">✓</span> Unlimited PT Sessions</li>
+          <li><span class="check">✓</span> Custom Diet Plan</li>
+          <li><span class="check">✓</span> Priority Booking</li>
+          <li><span class="check">✓</span> Steam Room Access</li>
+          <li><span class="check">✓</span> Guest Passes (2/month)</li>
+        </ul>
+        <a href="#join" class="btn-price">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <p class="section-label reveal">Real Results</p>
+    <h2 class="section-title reveal">Members<br>Speak</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+            class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"Joined Iron Forge 8 months ago at 97kg. Today I'm at 78kg with visible muscle
+          definition. The coaches pushed me when I wanted to quit. Life changing."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"
+            style="background-image: url('https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&q=80')">
+          </div>
+          <div>
+            <div class="author-name">Vikram Desai</div>
+            <div class="author-title">Lost 19 KG in 8 Months</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+            class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"The HIIT classes here are brutal — in the best way. Priya pushes you beyond what
+          you think your limits are. Best fitness investment I've ever made."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"
+            style="background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80')">
+          </div>
+          <div>
+            <div class="author-name">Ananya Kulkarni</div>
+            <div class="author-title">Member Since 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+            class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"As a competitive athlete, I need top-level equipment and coaching. Iron Forge
+          delivers both. The recovery lounge alone is worth the membership price."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"
+            style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80')">
+          </div>
+          <div>
+            <div class="author-name">Aditya Rao</div>
+            <div class="author-title">Competitive Powerlifter</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / JOIN -->
+  <section class="cta-section" id="join">
+    <div class="cta-bg-text parallax" data-parallax-speed="0.2">JOIN</div>
+    <div>
+      <p class="section-label reveal">Limited Spots Available</p>
+      <h2 class="cta-title reveal">
+        START<br>
+        YOUR<br>
+        <span class="gold">ERA.</span>
+      </h2>
+      <p class="about-body reveal reveal-delay-1" style="margin-top: 24px; max-width: 380px;">
+        7-day free trial. No credit card. No commitment. Just show up and we'll take care of the rest.
+      </p>
+    </div>
+    <form class="cta-form reveal" id="trial-form">
+      <h3 class="cta-form-title">Claim Free Trial</h3>
+      <div class="form-group">
+        <input type="text" id="trial-name" class="form-input" placeholder="Full Name" required>
+      </div>
+      <div class="form-group">
+        <input type="email" id="trial-email" class="form-input" placeholder="Email Address" required>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="trial-phone" class="form-input" placeholder="Phone Number" required>
+      </div>
+      <div class="form-group">
+        <select id="trial-goal" class="form-select" required>
+          <option value="" disabled selected>Select Your Goal</option>
+          <option value="Weight Loss">Weight Loss</option>
+          <option value="Muscle Gain">Muscle Gain</option>
+          <option value="Athletic Performance">Athletic Performance</option>
+          <option value="General Fitness">General Fitness</option>
+          <option value="Mental Wellness">Mental Wellness</option>
+        </select>
+      </div>
+      <button type="submit" id="trial-submit-btn" class="btn-primary"
+        style="width: 100%; margin-top: 8px; border: none; font-size: 14px; padding: 18px;">Claim My Free Trial
+        →</button>
+    </form>
+
+    <!-- THANK YOU CARD (shown after successful submission) -->
+    <div class="thankyou-card" id="thankyou-card">
+      <div class="thankyou-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h3 class="thankyou-title">THANK <span>YOU!</span></h3>
+      <p class="thankyou-subtitle">Welcome to the family, <span class="thankyou-name" id="thankyou-user-name"></span>!
+        Your 7-day free trial has been claimed. Get ready to forge your limits.</p>
+      <div class="thankyou-details" id="thankyou-details">
+        <!-- populated by JS -->
+      </div>
+      <div class="thankyou-email-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        A confirmation has been sent to your email address.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">IRON<span>FORGE</span></a>
+        <p>Mumbai's most elite fitness destination. Where champions are made and limits are broken every single day.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">ig</a>
+          <a href="#" class="social-link">fb</a>
+          <a href="#" class="social-link">yt</a>
+          <a href="#" class="social-link">tw</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Programs</div>
+        <ul class="footer-links">
+          <li><a href="#">Strength Training</a></li>
+          <li><a href="#">HIIT Forge</a></li>
+          <li><a href="#">MMA & Boxing</a></li>
+          <li><a href="#">Yoga Elite</a></li>
+          <li><a href="#">Personal Training</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Facility</div>
+        <ul class="footer-links">
+          <li><a href="#">Equipment</a></li>
+          <li><a href="#">Recovery Lounge</a></li>
+          <li><a href="#">Nutrition Bar</a></li>
+          <li><a href="#">Locker Rooms</a></li>
+          <li><a href="#">Steam Room</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">Mumbai, Maharashtra</a></li>
+          <li><a href="#">+91 98765 43210</a></li>
+          <li><a href="#">hello@ironforge.in</a></li>
+          <li><a href="#">Mon–Sat: 5AM–11PM</a></li>
+          <li><a href="#">Sun: 6AM–8PM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span>© 2024 Iron Forge. All Rights Reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a
+    id="wa-fab"
+    class="wa-fab"
+    href="https://wa.me/917559367115?text=Hi%20Iron%20Forge!%20I%27d%20like%20to%20know%20more%20about%20your%20free%20trial%20offer."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+  >
+    <div class="wa-tooltip">
+      <strong>Chat with us</strong>
+      Start your free trial today!
+    </div>
+    <div class="wa-btn">
+      <!-- WhatsApp SVG Logo -->
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#fff" d="M16 2.667A13.307 13.307 0 0 0 2.667 16c0 2.347.613 4.64 1.773 6.667L2.667 29.333l6.84-1.746A13.267 13.267 0 0 0 16 29.333 13.307 13.307 0 0 0 29.333 16 13.307 13.307 0 0 0 16 2.667Zm0 24a11.004 11.004 0 0 1-5.587-1.52l-.4-.24-4.053 1.04 1.08-3.933-.267-.413A10.96 10.96 0 0 1 5 16C5 9.92 9.92 5 16 5s11 4.92 11 11-4.92 11-11 11Zm5.987-8.24c-.32-.16-1.907-.947-2.2-1.053-.294-.107-.507-.16-.72.16-.214.32-.827 1.053-.987 1.253-.16.213-.32.24-.64.08-.32-.16-1.36-.507-2.587-1.6-.96-.853-1.6-1.907-1.787-2.227-.186-.32 0-.493.147-.64.133-.133.32-.347.48-.52.16-.173.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.72-1.747-.987-2.387-.253-.6-.52-.52-.72-.52h-.613c-.213 0-.56.08-.854.4-.293.32-1.12 1.093-1.12 2.68s1.147 3.107 1.307 3.32c.16.213 2.24 3.467 5.507 4.8.773.32 1.373.52 1.84.667.773.24 1.48.2 2.04.12.627-.093 1.907-.773 2.187-1.52.267-.747.267-1.387.187-1.52-.08-.133-.293-.213-.614-.373Z"/>
+      </svg>
+    </div>
+  </a>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // CURSOR
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursor-follower');
+    let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+
+    function animateFollower() {
+      followerX += (mouseX - followerX) * 0.12;
+      followerY += (mouseY - followerY) * 0.12;
+      follower.style.left = followerX + 'px';
+      follower.style.top = followerY + 'px';
+      requestAnimationFrame(animateFollower);
+    }
+    animateFollower();
+
+    // Cursor scale on hover
+    const interactables = document.querySelectorAll('a, button, .program-card, .price-card, .trainer-card, .testimonial-card');
+    interactables.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+        cursor.style.background = 'transparent';
+        cursor.style.border = '1.5px solid var(--gold)';
+        follower.style.transform = 'translate(-50%, -50%) scale(1.6)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursor.style.background = 'var(--gold)';
+        cursor.style.border = 'none';
+        follower.style.transform = 'translate(-50%, -50%) scale(1)';
+      });
+    });
+
+    // NAV SCROLL
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // SCROLL REVEAL
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+
+    // COUNTER ANIMATION
+    function animateCounter(el, target, suffix = '') {
+      let current = 0;
+      const increment = target / 60;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = Math.floor(current) + suffix;
+      }, 16);
+    }
+    // SMOOTH SCROLL
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // ──────────────────────────────────────────────
+    // CONFIGURATION — Fill in your credentials below
+    // ──────────────────────────────────────────────
+    const SUPABASE_URL = 'https://ydiujrpqyofkochblccp.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkaXVqcnBxeW9ma29jaGJsY2NwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1MTE3ODIsImV4cCI6MjA5OTA4Nzc4Mn0.3zUw_Z4H3zM6XWj69-YJkUmmtYmtxrR5tvR-8eGeqbA'; // <-- Paste your Supabase Anon Key
+
+
+
+    // EmailJS — sign up free at https://www.emailjs.com
+    const EMAILJS_SERVICE_ID = 'service_6iwp38k';   // <-- EmailJS Service ID
+    const EMAILJS_USER_TEMPLATE = 'template_5bwxiuf'; // <-- Template ID for user confirmation email
+    const EMAILJS_OWNER_TEMPLATE = 'template_y25aryj'; // <-- Template ID for your own notification
+    const EMAILJS_PUBLIC_KEY = 'QboGY_34vvAHYXlLh';   // <-- EmailJS Public Key
+    const OWNER_EMAIL = 'shubhamshinde6678@gmail.com'; // <-- Your email to receive lead notifications
+    // ──────────────────────────────────────────────
+
+    let supabaseClient = null;
+
+    function initSupabase() {
+      if (SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY') {
+        try {
+          supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          console.log('Supabase client initialized successfully');
+          return true;
+        } catch (err) {
+          console.error('Error initializing Supabase client:', err);
+        }
+      }
+      return false;
+    }
+
+    // Toast Notification System
+    function showToast(title, message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `
+      <div class="toast-content">
+        <div class="toast-title">${title}</div>
+        <div class="toast-message">${message}</div>
+      </div>
+      <button class="toast-close">&times;</button>
+    `;
+
+      const closeBtn = toast.querySelector('.toast-close');
+      closeBtn.addEventListener('click', () => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+      });
+      closeBtn.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+        cursor.style.background = 'transparent';
+        cursor.style.border = '1.5px solid var(--gold)';
+        follower.style.transform = 'translate(-50%, -50%) scale(1.6)';
+      });
+      closeBtn.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursor.style.background = 'var(--gold)';
+        cursor.style.border = 'none';
+        follower.style.transform = 'translate(-50%, -50%) scale(1)';
+      });
+
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.add('show'), 50);
+      setTimeout(() => {
+        if (toast.parentNode) {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 400);
+        }
+      }, 5000);
+    }
+
+    // Show the animated Thank You card, hide the form
+    function showThankYouCard(name, email, phone, goal) {
+      const form = document.getElementById('trial-form');
+      const card = document.getElementById('thankyou-card');
+      const nameEl = document.getElementById('thankyou-user-name');
+      const detailsEl = document.getElementById('thankyou-details');
+
+      if (!form || !card) return;
+
+      nameEl.textContent = name.split(' ')[0];
+      detailsEl.innerHTML = `
+      <div class="thankyou-detail-row">
+        <span class="thankyou-detail-label">Email</span>
+        <span class="thankyou-detail-value">${email}</span>
+      </div>
+      <div class="thankyou-detail-row">
+        <span class="thankyou-detail-label">Phone</span>
+        <span class="thankyou-detail-value">${phone}</span>
+      </div>
+      <div class="thankyou-detail-row">
+        <span class="thankyou-detail-label">Goal</span>
+        <span class="thankyou-detail-value">${goal}</span>
+      </div>
+    `;
+
+      form.style.transition = 'opacity 0.4s, transform 0.4s';
+      form.style.opacity = '0';
+      form.style.transform = 'translateY(-10px)';
+      setTimeout(() => {
+        form.style.display = 'none';
+        card.classList.add('active');
+      }, 400);
+    }
+
+    // Send emails via EmailJS
+    async function sendEmails(name, email, phone, goal) {
+      if (EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY') return; // Skip if not configured
+
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+      const now = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+      // 1. Send confirmation email TO the user
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_USER_TEMPLATE, {
+        to_name: name,
+        to_email: email,
+        goal: goal,
+        phone: phone,
+      }).catch(err => console.warn('User email failed:', err));
+
+      // 2. Send lead notification TO you (gym owner)
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_OWNER_TEMPLATE, {
+        to_email: OWNER_EMAIL,
+        lead_name: name,
+        lead_email: email,
+        lead_phone: phone,
+        lead_goal: goal,
+        submitted_at: now,
+      }).catch(err => console.warn('Owner email failed:', err));
+    }
+
+    const trialForm = document.getElementById('trial-form');
+    const trialSubmitBtn = document.getElementById('trial-submit-btn');
+
+    if (trialForm) {
+      trialForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!supabaseClient) {
+          const initialized = initSupabase();
+          if (!initialized) {
+            showToast('Database Offline', 'Supabase is not configured yet. Please set your SUPABASE_ANON_KEY inside the script tag.', 'error');
+            return;
+          }
+        }
+
+        const name = document.getElementById('trial-name').value.trim();
+        const email = document.getElementById('trial-email').value.trim();
+        const phone = document.getElementById('trial-phone').value.trim();
+        const goal = document.getElementById('trial-goal').value;
+
+        const originalText = trialSubmitBtn.textContent;
+        trialSubmitBtn.disabled = true;
+        trialSubmitBtn.textContent = 'Forging Trial...';
+        trialSubmitBtn.style.opacity = '0.7';
+
+        try {
+          const { error } = await supabaseClient
+            .from('leads')
+            .insert([{ name, email, phone, goal }]);
+
+          if (error) throw error;
+
+          // Show animated Thank You card
+          showThankYouCard(name, email, phone, goal);
+
+          // Send both emails (non-blocking)
+          sendEmails(name, email, phone, goal);
+
+        } catch (err) {
+          console.error('Error saving lead:', err);
+          showToast('Submission Failed', err.message || 'Something went wrong. Please check connection.', 'error');
+          trialSubmitBtn.disabled = false;
+          trialSubmitBtn.textContent = originalText;
+          trialSubmitBtn.style.opacity = '1';
+        }
+      });
+    }
+
+    initSupabase();
+
+    // WhatsApp FAB — update href with real phone number dynamically if needed
+    const waFab = document.getElementById('wa-fab');
+    if (waFab) {
+      waFab.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+        cursor.style.background = 'transparent';
+        cursor.style.border = '1.5px solid #25D366';
+        follower.style.transform = 'translate(-50%, -50%) scale(1.6)';
+      });
+      waFab.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursor.style.background = 'var(--gold)';
+        cursor.style.border = 'none';
+        follower.style.transform = 'translate(-50%, -50%) scale(1)';
+      });
+    }
+
+  // PARALLAX SYSTEM
+  (function () {
+    const pEls = document.querySelectorAll('[data-parallax-speed]');
+    const hoveredCards = new WeakSet();
+    let heroZoomDone = false;
+
+    // Track program card hover state
+    document.querySelectorAll('.program-card').forEach(card => {
+      card.addEventListener('mouseenter', () => hoveredCards.add(card));
+      card.addEventListener('mouseleave', () => hoveredCards.delete(card));
+    });
+
+    // After hero zoom animation ends, mark done
+    const heroInner = document.querySelector('.hero-bg-inner');
+    if (heroInner) {
+      heroInner.addEventListener('animationend', function onEnd() {
+        heroZoomDone = true;
+        heroInner.removeEventListener('animationend', onEnd);
+        heroInner.style.animation = 'none';
+        heroInner.style.transform = 'scale(1.0)';
+      });
+    }
+
+    function updateParallax() {
+      const scrolled = window.scrollY;
+      const vh = window.innerHeight;
+
+      pEls.forEach(el => {
+        const speed = parseFloat(el.dataset.parallaxSpeed);
+        const rect = el.getBoundingClientRect();
+
+        // For hero-bg-inner, wait until zoom animation finishes
+        if (el.classList.contains('hero-bg-inner') && !heroZoomDone) return;
+
+        // Distance from viewport center
+        const centerDist = rect.top + rect.height / 2 - vh / 2;
+        const offset = centerDist * speed;
+
+        // Check if this is a program image being hovered
+        const card = el.closest('.program-card');
+        const isHovered = card && hoveredCards.has(card);
+        const hoverTransform = isHovered ? 'scale(1.06)' : '';
+
+        // Apply the combined transform
+        let t = '';
+        if (el.classList.contains('hero-bg-inner')) {
+          t = 'scale(1.0) ';
+        }
+        t += hoverTransform;
+        t += ` translateY(${offset}px)`;
+        el.style.transform = t.trim();
+      });
+
+      requestAnimationFrame(updateParallax);
+    }
+
+    requestAnimationFrame(updateParallax);
+  })();
+
+  </script>
+</body>
+
+</html>
